@@ -1,0 +1,54 @@
+# Bookshop Demo (`@tensorpass/demo`)
+
+An interactive bookshop application demonstrating `@tensorpass/aiconnect`, `@tensorpass/aiconnect-react`, and `@tensorpass/aiconnect-elements`, backed by an in-process Vite demo server (`server/demoServer.ts`).
+
+## Running locally
+
+From the repository root:
+
+```bash
+npm install
+npm --workspace @tensorpass/demo run dev
+```
+
+This starts Vite on `http://localhost:4605` (strict port).
+
+To build and preview the production bundle:
+
+```bash
+npm --workspace @tensorpass/demo run build
+npm --workspace @tensorpass/demo run preview
+```
+
+## Playground query parameters
+
+The main page (`/` -> `index.html`) reads query parameters in `src/modules/playgroundSettings.ts` so links open a specific configuration:
+
+| Parameter | Values | Default | Purpose |
+| --- | --- | --- | --- |
+| `module` | `panel`, `popup`, `inline`, `page`, `search` | `panel` | Widget form factor |
+| `lang` | `en`, `fr`, `he`, `ar`, `zh` | `en` | UI locale (includes RTL for `he`, `ar`) |
+| `theme` | `light`, `dark` | `light` | Color theme |
+| `approval` | `ask`, `auto`, `trust` | `ask` | Tool-call approval mode for orders |
+| `attachments` | *(presence flag, e.g. `&attachments` or `&attachments=1`)* | off | Enable file/voice attachments |
+| `factor` | `none`, `passkey`, `code` | `none` | Second-factor verification for refunds (`passkey` WebAuthn or `code` TOTP) |
+| `cosign` | positive integer (seconds) | `86400` (24h) | Timeout for store-manager cosign approval on deletions |
+
+## SDK mode
+
+In addition to AI Wallet connections, the demo supports direct SDK mode using pre-bundled provider SDKs (`openai`, `@anthropic-ai/sdk`, `@google/genai`, `ai`, `@ai-sdk/openai`, `@langchain/openai`, `@llamaindex/openai` in `vite.config.ts`).
+
+## Pages
+
+- `/` (`index.html`) — React bookshop & modules playground.
+- `/elements.html` — Plain HTML page mounting `@tensorpass/aiconnect-elements` Web Components.
+- `/approvals.html` — Store manager's cosign desk for approving or declining `cosign` deletion requests.
+- `/callback.html` — Web sign-in OAuth/redirect callback page.
+
+## End-to-end tests
+
+Playwright tests live under `e2e/` (`*.e2e.ts`) and run against a dedicated Vite instance on port `4615` (`playwright.config.ts`) with a stubbed gateway:
+
+```bash
+npm --workspace @tensorpass/demo run e2e
+```
