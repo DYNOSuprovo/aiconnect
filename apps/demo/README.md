@@ -26,7 +26,7 @@ The preview is on http://localhost:4605 as well.
 
 The workspace commands `npm --workspace @tensorpass/demo run dev` and `npm --workspace @tensorpass/demo run build` skip the root `predev` build of the packages. On a fresh clone, before `npm run build`, they stop because `@tensorpass/aiconnect/dist` does not exist yet.
 
-A conversation needs an AI account: AI Wallet installed in the browser with an account connected, or a sign in with OpenRouter, or with TensorPass when the page has a site key, from the connect window.
+A conversation in the bookshop at `/` needs an AI account: AI Wallet installed in the browser with an account connected, or a sign in with OpenRouter, or with TensorPass when the page has a site key, from the connect window. In the modules playground, a site key with free answers enabled also allows conversations without signing in until the free answers run out.
 
 ## The bookshop and the playground
 
