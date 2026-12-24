@@ -36,6 +36,9 @@ The main page (`/` -> `index.html`) reads query parameters in `src/modules/playg
 | `attachments` | *(presence flag, e.g. `&attachments` or `&attachments=1`)* | off | Enable file/voice attachments |
 | `factor` | `none`, `passkey`, `code` | `none` | Adds passkey or authenticator-code verification to refunds and requires store-manager approval for deletions |
 | `cosign` | positive integer (seconds) | `86400` (24h) | Timeout for store-manager cosign approval on deletions |
+| `siteKey` | TensorPass site key | `VITE_TENSORPASS_SITE_KEY` environment variable | Override the site's TensorPass site key |
+| `devId` | Developer payout address | unset | Set the developer ID used for sign-in and gateway calls |
+| `freeAnswers` | `true`, `false` | `true` | Set to `false` to disable TensorPass free answers |
 
 ## SDK mode
 
