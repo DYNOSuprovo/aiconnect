@@ -4,11 +4,14 @@ An interactive bookshop application demonstrating `@tensorpass/aiconnect`, `@ten
 
 ## Running locally
 
+Node.js 26 or later is required.
+
 From the repository root:
 
 ```bash
-npm install
-npm --workspace @tensorpass/demo run dev
+npm ci
+npm run build
+npm run dev
 ```
 
 This starts Vite on `http://localhost:4605` (strict port).
