@@ -50,8 +50,11 @@ In addition to AI Wallet connections, the demo supports direct SDK mode using pr
 
 ## End-to-end tests
 
-Playwright tests live under `e2e/` (`*.e2e.ts`) and run against a dedicated Vite instance on port `4615` (`playwright.config.ts`) with a stubbed gateway:
+The tests use `e2e/playedGateway.ts` to intercept TensorPass gateway requests through Playwright routing. It simulates preflight, plan, billing and streaming chat-completion responses, allowing tests to run without a live AI connection.
 
 ```bash
-npm --workspace @tensorpass/demo run e2e
+npm ci
+npm run build
+npx playwright install chromium
+npm run e2e
 ```
