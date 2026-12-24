@@ -34,7 +34,7 @@ The main page (`/` -> `index.html`) reads query parameters in `src/modules/playg
 | `theme` | `light`, `dark` | `light` | Color theme |
 | `approval` | `ask`, `auto`, `trust` | `ask` | Tool-call approval mode for orders |
 | `attachments` | *(presence flag, e.g. `&attachments` or `&attachments=1`)* | off | Enable file/voice attachments |
-| `factor` | `none`, `passkey`, `code` | `none` | Second-factor verification for refunds (`passkey` WebAuthn or `code` TOTP) |
+| `factor` | `none`, `passkey`, `code` | `none` | Adds passkey or authenticator-code verification to refunds and requires store-manager approval for deletions |
 | `cosign` | positive integer (seconds) | `86400` (24h) | Timeout for store-manager cosign approval on deletions |
 
 ## SDK mode
