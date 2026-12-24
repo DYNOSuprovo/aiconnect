@@ -4,11 +4,14 @@ An interactive bookshop application demonstrating `@tensorpass/aiconnect`, `@ten
 
 ## Running locally
 
+Node.js 26 or later is required.
+
 From the repository root:
 
 ```bash
-npm install
-npm --workspace @tensorpass/demo run dev
+npm ci
+npm run build
+npm run dev
 ```
 
 This starts Vite on `http://localhost:4605` (strict port).
@@ -16,7 +19,7 @@ This starts Vite on `http://localhost:4605` (strict port).
 To build and preview the production bundle:
 
 ```bash
-npm --workspace @tensorpass/demo run build
+npm run build
 npm --workspace @tensorpass/demo run preview
 ```
 
@@ -31,12 +34,24 @@ The main page (`/` -> `index.html`) reads query parameters in `src/modules/playg
 | `theme` | `light`, `dark` | `light` | Color theme |
 | `approval` | `ask`, `auto`, `trust` | `ask` | Tool-call approval mode for orders |
 | `attachments` | *(presence flag, e.g. `&attachments` or `&attachments=1`)* | off | Enable file/voice attachments |
-| `factor` | `none`, `passkey`, `code` | `none` | Second-factor verification for refunds (`passkey` WebAuthn or `code` TOTP) |
+| `factor` | `none`, `passkey`, `code` | `none` | Adds passkey or authenticator-code verification to refunds and requires store-manager approval for deletions |
 | `cosign` | positive integer (seconds) | `86400` (24h) | Timeout for store-manager cosign approval on deletions |
+| `siteKey` | TensorPass site key | `VITE_TENSORPASS_SITE_KEY` environment variable | Override the site's TensorPass site key |
+| `devId` | Developer payout address | unset | Set the developer ID used for sign-in and gateway calls |
+| `freeAnswers` | `true`, `false` | `true` | Set to `false` to disable TensorPass free answers |
 
 ## SDK mode
 
-In addition to AI Wallet connections, the demo supports direct SDK mode using pre-bundled provider SDKs (`openai`, `@anthropic-ai/sdk`, `@google/genai`, `ai`, `@ai-sdk/openai`, `@langchain/openai`, `@llamaindex/openai` in `vite.config.ts`).
+In addition to AI Wallet connections, the demo supports direct SDK mode. To use it, connect an AI on the main page, select SDK mode in the Mode picker, and choose one of the supported SDKs:
+
+- Vercel AI SDK
+- OpenAI SDK
+- Anthropic SDK
+- Google Gen AI
+- LangChain
+- LlamaIndex
+
+The provider SDKs are pre-bundled through `vite.config.ts`.
 
 ## Pages
 
@@ -47,8 +62,11 @@ In addition to AI Wallet connections, the demo supports direct SDK mode using pr
 
 ## End-to-end tests
 
-Playwright tests live under `e2e/` (`*.e2e.ts`) and run against a dedicated Vite instance on port `4615` (`playwright.config.ts`) with a stubbed gateway:
+The tests use `e2e/playedGateway.ts` to intercept TensorPass gateway requests through Playwright routing. It simulates preflight, plan, billing and streaming chat-completion responses, allowing tests to run without a live AI connection.
 
 ```bash
-npm --workspace @tensorpass/demo run e2e
+npm ci
+npm run build
+npx playwright install chromium
+npm run e2e
 ```
