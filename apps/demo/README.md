@@ -39,7 +39,16 @@ The main page (`/` -> `index.html`) reads query parameters in `src/modules/playg
 
 ## SDK mode
 
-In addition to AI Wallet connections, the demo supports direct SDK mode using pre-bundled provider SDKs (`openai`, `@anthropic-ai/sdk`, `@google/genai`, `ai`, `@ai-sdk/openai`, `@langchain/openai`, `@llamaindex/openai` in `vite.config.ts`).
+In addition to AI Wallet connections, the demo supports direct SDK mode. To use it, connect an AI on the main page, select SDK mode in the Mode picker, and choose one of the supported SDKs:
+
+- Vercel AI SDK
+- OpenAI SDK
+- Anthropic SDK
+- Google Gen AI
+- LangChain
+- LlamaIndex
+
+The provider SDKs are pre-bundled through `vite.config.ts`.
 
 ## Pages
 
