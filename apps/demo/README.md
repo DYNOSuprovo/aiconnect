@@ -19,7 +19,7 @@ This starts Vite on `http://localhost:4605` (strict port).
 To build and preview the production bundle:
 
 ```bash
-npm --workspace @tensorpass/demo run build
+npm run build
 npm --workspace @tensorpass/demo run preview
 ```
 
