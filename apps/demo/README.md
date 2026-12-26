@@ -20,12 +20,14 @@ npm run build
 npm --workspace @tensorpass/demo run preview
 ```
 
-A conversation needs an AI account, connected in AI Wallet or signed in to on the page.
+Open [http://localhost:4605](http://localhost:4605) to view the production preview.
+
+Without a TensorPass site key, a conversation needs an AI account. Connect one in AI Wallet or sign in on the page. With a valid site key, you can ask without signing in while free answers are enabled and available.
 
 ## Pages
 
 - `/`: the bookshop's chat, on the chat hook or in SDK mode. With `module` in the address, the playground of the interface modules.
-- `/elements.html`: a plain HTML page that mounts the Web Components of `@tensorpass/aiconnect-elements`.
+- `/elements.html`: a plain HTML page that mounts the Web Components of `@tensorpass/aiconnect-elements` (use `lang` and `theme` in the address to change the language and colour theme, as in `/elements.html?lang=ar&theme=dark`)
 - `/approvals.html`: the store manager's desk, where the deletions that need a second person are approved or declined.
 - `/callback.html`: the page a web sign in returns to.
 
@@ -59,7 +61,7 @@ Once an account is connected, the bookshop's chat on `/` shows a switch between 
 
 ## End to end tests
 
-The browser tests in `e2e/` start their own server on port 4615. They need the built packages and Playwright's Chromium, and no AI account: `e2e/playedGateway.ts` answers in the place of `plan.tensorpass.app`. From the repository root, after `npm ci`, with the browser installed once:
+Stop the development server before running the end-to-end tests. The browser tests in `e2e/` start their own server on port 4615. They need the built packages and Playwright's Chromium, and no AI account: `e2e/playedGateway.ts` answers in the place of `plan.tensorpass.app`. From the repository root, after `npm ci`, with the browser installed once:
 
 ```bash
 npx --no playwright install chromium
