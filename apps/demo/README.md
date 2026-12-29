@@ -25,7 +25,7 @@ The preview serves the same address, http://127.0.0.1:4605/. A conversation need
 ## Pages
 
 - `/`: the bookshop's chat, on the chat hook or in SDK mode. With `module` in the address, the playground of the interface modules.
-- `/elements.html`: a plain HTML page that mounts the Web Components of `@tensorpass/aiconnect-elements`.
+- `/elements.html`: a plain HTML page that mounts the Web Components of `@tensorpass/aiconnect-elements`. It also reads `lang` and `theme` from the address, such as `/elements.html?lang=he&theme=dark`.
 - `/approvals.html`: the store manager's desk, where the deletions that need a second person are approved or declined.
 - `/callback.html`: the page a web sign in returns to.
 
