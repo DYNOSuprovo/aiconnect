@@ -20,7 +20,7 @@ npm run build
 npm --workspace @tensorpass/demo run preview
 ```
 
-A conversation needs an AI account, connected in AI Wallet or signed in to on the page.
+The preview serves the same address, http://127.0.0.1:4605/. A conversation needs an AI account, connected in AI Wallet or signed in to on the page with a web account (OpenRouter or TensorPass). By default the local demo carries no site key, so it offers no free answers.
 
 ## Pages
 
@@ -59,7 +59,7 @@ Once an account is connected, the bookshop's chat on `/` shows a switch between 
 
 ## End to end tests
 
-The browser tests in `e2e/` start their own server on port 4615. They need the built packages and Playwright's Chromium, and no AI account: `e2e/playedGateway.ts` answers in the place of `plan.tensorpass.app`. From the repository root, after `npm ci`, with the browser installed once:
+The browser tests in `e2e/` start their own server on port 4615, so a development server on port 4605 can keep running while they run. They need the built packages and Playwright's Chromium, and no AI account: `e2e/playedGateway.ts` answers in the place of `plan.tensorpass.app`. From the repository root, after `npm ci`, with the browser installed once:
 
 ```bash
 npx --no playwright install chromium
